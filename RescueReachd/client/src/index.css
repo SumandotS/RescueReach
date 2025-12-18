@@ -1,0 +1,288 @@
+/* Leaflet CSS - Required for proper map display */
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 20 14.3% 4.1%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 14.3% 4.1%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  --primary: 207 90% 54%;
+  --primary-foreground: 211 100% 99%;
+  --secondary: 60 4.8% 95.9%;
+  --secondary-foreground: 24 9.8% 10%;
+  --accent: 60 4.8% 95.9%;
+  --accent-foreground: 24 9.8% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 20 14.3% 4.1%;
+  --radius: 0.5rem;
+  
+  /* Emergency theme colors */
+  --emergency-red: 0 84% 60%;
+  --emergency-red-foreground: 0 0% 98%;
+  --emergency-blue: 214 95% 56%;
+  --emergency-blue-foreground: 0 0% 98%;
+  --emergency-green: 142 76% 36%;
+  --emergency-green-foreground: 0 0% 98%;
+  --warning-orange: 20 90% 48%;
+  --warning-orange-foreground: 0 0% 98%;
+  --emergency-gray: 210 11% 98%;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 207 90% 54%;
+  --primary-foreground: 211 100% 99%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .emergency-red {
+    background-color: hsl(var(--emergency-red));
+    color: hsl(var(--emergency-red-foreground));
+  }
+  
+  .emergency-blue {
+    background-color: hsl(var(--emergency-blue));
+    color: hsl(var(--emergency-blue-foreground));
+  }
+  
+  .emergency-green {
+    background-color: hsl(var(--emergency-green));
+    color: hsl(var(--emergency-green-foreground));
+  }
+  
+  .warning-orange {
+    background-color: hsl(var(--warning-orange));
+    color: hsl(var(--warning-orange-foreground));
+  }
+  
+  .emergency-gradient {
+    background: linear-gradient(135deg, hsl(var(--emergency-red)) 0%, hsl(var(--warning-orange)) 100%);
+  }
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Modal z-index fixes to appear above map */
+[data-radix-dialog-overlay] {
+  z-index: 1500 !important;
+}
+
+[data-radix-dialog-content] {
+  z-index: 2000 !important;
+}
+
+/* Ensure all dialog components appear above map */
+.fixed[role="dialog"] {
+  z-index: 2000 !important;
+}
+
+.fixed[data-state="open"] {
+  z-index: 2000 !important;
+}
+
+/* Emergency modal specific */
+.emergency-modal {
+  z-index: 2100 !important;
+}
+
+/* Map specific z-index */
+.leaflet-container {
+  z-index: 100;
+}
+
+.leaflet-control-container {
+  z-index: 800;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+}
+
+.leaflet-popup-content {
+  margin: 8px 12px;
+  line-height: 1.4;
+}
+
+/* Custom marker styles */
+.emergency-marker {
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.emergency-marker:hover {
+  transform: scale(1.1);
+}
+
+.emergency-marker.hospital {
+  background-color: hsl(var(--emergency-red));
+  color: hsl(var(--emergency-red-foreground));
+}
+
+.emergency-marker.police {
+  background-color: hsl(var(--emergency-blue));
+  color: hsl(var(--emergency-blue-foreground));
+}
+
+.emergency-marker.fire {
+  background-color: hsl(var(--warning-orange));
+  color: hsl(var(--warning-orange-foreground));
+}
+
+.emergency-marker.incident {
+  background-color: hsl(45 93% 58%);
+  color: hsl(26 83% 14%);
+  animation: pulse 2s infinite;
+}
+
+/* Loading Skeleton */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Smooth slide-in animation */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Emergency pulse animation */
+@keyframes emergency-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+.emergency-pulse {
+  animation: emergency-pulse 2s infinite;
+}
