@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Siren, Users, Shield, ArrowRight, HelpCircle, Radio } from "lucide-react";
+import { Siren, Users, Shield, ArrowRight, Radio } from "lucide-react";
+import { HelpChatbot } from "@/components/help-chatbot";
 
 export default function Home() {
   return (
@@ -14,8 +15,8 @@ export default function Home() {
               <Siren className="h-5 w-5 text-red-600" />
               <span className="text-lg font-semibold text-red-600">RescueReach</span>
             </div>
-            <Button variant="ghost" size="sm" className="text-gray-600" data-testid="button-help">
-              <HelpCircle className="h-4 w-4 mr-1" />
+            <Button variant="ghost" size="sm" className="text-gray-600">
+              <HelpChatbot />
               Help
             </Button>
           </div>
